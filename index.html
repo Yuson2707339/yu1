@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>일상 생활 멀티 계산기 - 스마트하게 푸는 일상의 수학</title>
+  <meta name="description" content="기본 사칙연산부터 더치페이, 단위 변환, BMI 비만도, 날짜/D-Day, 예적금 이자 계산까지 일상에 꼭 필요한 기능을 모아둔 세련된 계산기입니다.">
+  <!-- Google Fonts: Outfit & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons for Beautiful Visuals -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+  <div class="app-background">
+    <div class="glow-orb orb-1"></div>
+    <div class="glow-orb orb-2"></div>
+  </div>
+
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="brand">
+        <i class="fa-solid fa-calculator-combined logo-icon"></i>
+        <h1>스마트 일상 계산기</h1>
+      </div>
+      <button id="theme-toggle" class="theme-btn" aria-label="테마 전환">
+        <i class="fa-solid fa-sun icon-sun"></i>
+        <i class="fa-solid fa-moon icon-moon"></i>
+      </button>
+    </header>
+
+    <!-- Main Content Area -->
+    <div class="app-content">
+      <!-- Navigation Sidebar -->
+      <nav class="sidebar">
+        <ul>
+          <li>
+            <button class="nav-tab active" data-target="tab-standard">
+              <i class="fa-solid fa-calculator"></i>
+              <span>일반 계산기</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-tab" data-target="tab-split">
+              <i class="fa-solid fa-hand-holding-dollar"></i>
+              <span>더치페이 / 팁</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-tab" data-target="tab-unit">
+              <i class="fa-solid fa-ruler-combined"></i>
+              <span>단위 변환기</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-tab" data-target="tab-bmi">
+              <i class="fa-solid fa-heart-pulse"></i>
+              <span>BMI 비만도</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-tab" data-target="tab-date">
+              <i class="fa-solid fa-calendar-days"></i>
+              <span>날짜 / D-Day</span>
+            </button>
+          </li>
+          <li>
+            <button class="nav-tab" data-target="tab-savings">
+              <i class="fa-solid fa-coins"></i>
+              <span>예적금 이자</span>
+            </button>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Calculator Display Wrapper -->
+      <main class="calculator-panel">
+        
+        <!-- 1. Standard Calculator -->
+        <section id="tab-standard" class="calc-section active">
+          <div class="standard-grid-layout">
+            <div class="calc-box glass-card">
+              <div class="display-container">
+                <div class="calc-formula" id="formula-display"></div>
+                <div class="calc-input" id="input-display">0</div>
+              </div>
+              <div class="keypad">
+                <button class="btn btn-action" data-key="clear">AC</button>
+                <button class="btn btn-action" data-key="backspace"><i class="fa-solid fa-backspace"></i></button>
+                <button class="btn btn-action" data-key="percent">%</button>
+                <button class="btn btn-op" data-key="divide">÷</button>
+                
+                <button class="btn btn-num">7</button>
+                <button class="btn btn-num">8</button>
+                <button class="btn btn-num">9</button>
+                <button class="btn btn-op" data-key="multiply">×</button>
+                
+                <button class="btn btn-num">4</button>
+                <button class="btn btn-num">5</button>
+                <button class="btn btn-num">6</button>
+                <button class="btn btn-op" data-key="subtract">-</button>
+                
+                <button class="btn btn-num">1</button>
+                <button class="btn btn-num">2</button>
+                <button class="btn btn-num">3</button>
+                <button class="btn btn-op" data-key="add">+</button>
+                
+                <button class="btn btn-num col-span-2">0</button>
+                <button class="btn btn-num">.</button>
+                <button class="btn btn-equals" data-key="equal">=</button>
+              </div>
+            </div>
+            
+            <!-- History Side-panel -->
+            <div class="history-box glass-card">
+              <div class="history-header">
+                <h3><i class="fa-solid fa-clock-rotate-left"></i> 계산 기록</h3>
+                <button id="clear-history" class="btn-text" title="기록 지우기"><i class="fa-solid fa-trash-can"></i></button>
+              </div>
+              <div class="history-list" id="history-items">
+                <div class="no-history">저장된 기록이 없습니다.</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 2. Split Bill / Tip Calculator -->
+        <section id="tab-split" class="calc-section">
+          <div class="glass-card full-card">
+            <h2><i class="fa-solid fa-hand-holding-dollar title-icon"></i> 더치페이 & 팁 계산기</h2>
+            <p class="section-desc">모임 정산이나 팁 포함 식사 비용을 간편하게 1/n로 계산합니다.</p>
+            
+            <div class="calc-form-grid">
+              <div class="inputs-side">
+                <div class="input-group">
+                  <label for="split-total"><i class="fa-solid fa-won-sign"></i> 총 결제 금액</label>
+                  <input type="number" id="split-total" placeholder="예: 50000" min="0">
+                </div>
+                
+                <div class="input-group">
+                  <label for="split-people"><i class="fa-solid fa-users"></i> 나눌 인원수 (명)</label>
+                  <input type="number" id="split-people" value="2" min="1">
+                </div>
+
+                <div class="input-group">
+                  <label for="split-tip-percent"><i class="fa-solid fa-percent"></i> 팁 비율 (%)</label>
+                  <div class="tip-button-group">
+                    <button class="btn-chip" data-val="0">0%</button>
+                    <button class="btn-chip" data-val="5">5%</button>
+                    <button class="btn-chip active" data-val="10">10%</button>
+                    <button class="btn-chip" data-val="15">15%</button>
+                    <input type="number" id="split-tip-percent" value="10" min="0" max="100">
+                  </div>
+                </div>
+
+                <div class="input-group">
+                  <label for="split-extra"><i class="fa-solid fa-plus-minus"></i> 추가/할인 금액 (선택)</label>
+                  <input type="number" id="split-extra" placeholder="예: 술값 추가 +5000 또는 할인 -3000">
+                </div>
+              </div>
+              
+              <div class="results-side glass-card inner-result">
+                <h3>계산 결과</h3>
+                <div class="result-row">
+                  <span>총 금액 (팁 포함):</span>
+                  <strong id="split-res-total">0 원</strong>
+                </div>
+                <div class="result-row accent-row">
+                  <span>1인당 부담 금액:</span>
+                  <strong id="split-res-per-person">0 원</strong>
+                </div>
+                <div class="result-row details">
+                  <span>순수 음식값:</span>
+                  <span id="split-res-food">0 원</span>
+                </div>
+                <div class="result-row details">
+                  <span>총 팁 금액:</span>
+                  <span id="split-res-tip">0 원</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Unit Converter -->
+        <section id="tab-unit" class="calc-section">
+          <div class="glass-card full-card">
+            <h2><i class="fa-solid fa-ruler-combined title-icon"></i> 단위 변환기</h2>
+            <p class="section-desc">길이, 무게, 넓이, 온도의 대표적인 단위들을 빠르고 편리하게 변환합니다.</p>
+            
+            <div class="unit-type-selector">
+              <button class="btn-chip active" data-unit-type="length"><i class="fa-solid fa-ruler"></i> 길이</button>
+              <button class="btn-chip" data-unit-type="weight"><i class="fa-solid fa-weight-scale"></i> 무게</button>
+              <button class="btn-chip" data-unit-type="area"><i class="fa-solid fa-chart-area"></i> 넓이</button>
+              <button class="btn-chip" data-unit-type="temperature"><i class="fa-solid fa-temperature-half"></i> 온도</button>
+            </div>
+
+            <div class="unit-converter-layout">
+              <div class="unit-box">
+                <label for="unit-from-val">변환 시작</label>
+                <input type="number" id="unit-from-val" value="1">
+                <select id="unit-from-select"></select>
+              </div>
+              <div class="unit-arrow">
+                <i class="fa-solid fa-right-left"></i>
+              </div>
+              <div class="unit-box">
+                <label for="unit-to-val">변환 결과</label>
+                <input type="number" id="unit-to-val" readonly>
+                <select id="unit-to-select"></select>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. BMI Calculator -->
+        <section id="tab-bmi" class="calc-section">
+          <div class="glass-card full-card">
+            <h2><i class="fa-solid fa-heart-pulse title-icon"></i> BMI 비만도 계산기</h2>
+            <p class="section-desc">신장(키)과 체중(몸무게)을 기준으로 비만도를 판정합니다.</p>
+            
+            <div class="calc-form-grid">
+              <div class="inputs-side">
+                <div class="input-group">
+                  <label for="bmi-height"><i class="fa-solid fa-arrows-up-down"></i> 키 (cm)</label>
+                  <input type="number" id="bmi-height" placeholder="예: 175" min="50" max="250">
+                </div>
+                
+                <div class="input-group">
+                  <label for="bmi-weight"><i class="fa-solid fa-weight-scale"></i> 몸무게 (kg)</label>
+                  <input type="number" id="bmi-weight" placeholder="예: 70" min="10" max="300">
+                </div>
+                
+                <button id="btn-calc-bmi" class="btn-primary">비만도 계산하기</button>
+              </div>
+              
+              <div class="results-side glass-card inner-result bmi-result-card">
+                <h3>분석 결과</h3>
+                <div class="bmi-score-box">
+                  <div class="bmi-title">나의 BMI 지수</div>
+                  <div class="bmi-val" id="bmi-value">-</div>
+                </div>
+                <div class="bmi-gauge">
+                  <div class="bmi-pointer" id="bmi-pointer"></div>
+                  <div class="gauge-bar">
+                    <span class="g-under">저체중</span>
+                    <span class="g-normal">정상</span>
+                    <span class="g-over">과체중</span>
+                    <span class="g-obese">비만</span>
+                  </div>
+                </div>
+                <div class="bmi-verdict" id="bmi-verdict">키와 몸무게를 입력하고 계산을 진행해 주세요.</div>
+                <div class="bmi-tips" id="bmi-tips"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 5. Date & D-Day Calculator -->
+        <section id="tab-date" class="calc-section">
+          <div class="glass-card full-card">
+            <h2><i class="fa-solid fa-calendar-days title-icon"></i> 날짜 / D-Day 계산기</h2>
+            <p class="section-desc">두 날짜 사이의 간격을 구하거나, 특정일로부터 며칠 전/후의 날짜를 확인합니다.</p>
+            
+            <div class="date-modes">
+              <button class="btn-chip active" data-date-mode="between">날짜 간격 (D-Day)</button>
+              <button class="btn-chip" data-date-mode="addsub">날짜 더하기/빼기</button>
+            </div>
+
+            <!-- Mode A: Between Dates -->
+            <div id="date-mode-between-box" class="date-calc-box">
+              <div class="calc-form-grid">
+                <div class="inputs-side">
+                  <div class="input-group">
+                    <label for="date-start"><i class="fa-regular fa-calendar"></i> 기준일 (시작일)</label>
+                    <input type="date" id="date-start">
+                  </div>
+                  <div class="input-group">
+                    <label for="date-end"><i class="fa-regular fa-calendar-check"></i> 대상일 (종료일)</label>
+                    <input type="date" id="date-end">
+                  </div>
+                  <button id="btn-calc-date-between" class="btn-primary">간격 계산하기</button>
+                </div>
+                <div class="results-side glass-card inner-result">
+                  <h3>날짜 간격 결과</h3>
+                  <div class="date-res-main" id="date-between-res">날짜를 입력해 주세요.</div>
+                  <div class="date-res-sub" id="date-between-detail"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Mode B: Add/Sub Days -->
+            <div id="date-mode-addsub-box" class="date-calc-box hidden">
+              <div class="calc-form-grid">
+                <div class="inputs-side">
+                  <div class="input-group">
+                    <label for="date-base"><i class="fa-regular fa-calendar"></i> 기준일</label>
+                    <input type="date" id="date-base">
+                  </div>
+                  <div class="input-group">
+                    <label for="date-offset"><i class="fa-solid fa-plus-minus"></i> 날짜 계산값 (일)</label>
+                    <div class="offset-input-wrap">
+                      <input type="number" id="date-offset" placeholder="예: 100 또는 -50">
+                      <span class="offset-label">일</span>
+                    </div>
+                  </div>
+                  <button id="btn-calc-date-offset" class="btn-primary">날짜 계산하기</button>
+                </div>
+                <div class="results-side glass-card inner-result">
+                  <h3>지정일 계산 결과</h3>
+                  <div class="date-res-main" id="date-offset-res">날짜를 계산해 주세요.</div>
+                  <div class="date-res-sub" id="date-offset-detail"></div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- 6. Savings & Interest Calculator -->
+        <section id="tab-savings" class="calc-section">
+          <div class="glass-card full-card">
+            <h2><i class="fa-solid fa-coins title-icon"></i> 예적금 이자 계산기</h2>
+            <p class="section-desc">목돈을 굴릴 때(예금) 또는 매달 적립할 때(적금)의 세후 만기 금액을 미리 확인합니다.</p>
+            
+            <div class="calc-form-grid">
+              <div class="inputs-side">
+                <div class="input-group-row">
+                  <div class="input-group">
+                    <label><i class="fa-solid fa-piggy-bank"></i> 금융 상품 구분</label>
+                    <div class="type-toggle-group">
+                      <button class="btn-chip active" id="btn-saving-deposit" data-product="deposit">정기예금 (거치)</button>
+                      <button class="btn-chip" id="btn-saving-installment" data-product="installment">정기적금 (적립)</button>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="input-group">
+                  <label for="saving-principal" id="principal-label"><i class="fa-solid fa-won-sign"></i> 거치 원금 (총액)</label>
+                  <input type="number" id="saving-principal" placeholder="예: 10000000" min="0">
+                </div>
+
+                <div class="input-group-row">
+                  <div class="input-group flex-1">
+                    <label for="saving-period"><i class="fa-solid fa-hourglass-half"></i> 저축 기간</label>
+                    <div class="period-input-wrap">
+                      <input type="number" id="saving-period" value="12" min="1">
+                      <select id="saving-period-type">
+                        <option value="month" selected>개월</option>
+                        <option value="year">년</option>
+                      </select>
+                    </div>
+                  </div>
+                  
+                  <div class="input-group flex-1">
+                    <label for="saving-rate"><i class="fa-solid fa-percent"></i> 연 이자율 (%)</label>
+                    <input type="number" id="saving-rate" placeholder="예: 3.5" step="0.01" min="0">
+                  </div>
+                </div>
+
+                <div class="input-group-row">
+                  <div class="input-group flex-1">
+                    <label for="saving-method">이자 계산 방식</label>
+                    <select id="saving-method">
+                      <option value="simple" selected>단리</option>
+                      <option value="compound">월복리</option>
+                    </select>
+                  </div>
+                  
+                  <div class="input-group flex-1">
+                    <label for="saving-tax">세율 조건</label>
+                    <select id="saving-tax">
+                      <option value="normal" selected>일반과세 (15.4%)</option>
+                      <option value="preferential">세금우대 (1.4% ~ 9.5%)</option>
+                      <option value="free">비과세 (0%)</option>
+                    </select>
+                  </div>
+                </div>
+                
+                <div class="input-group hidden" id="pref-tax-wrapper">
+                  <label for="saving-pref-rate">우대 세율 (%)</label>
+                  <input type="number" id="saving-pref-rate" value="9.5" step="0.1" min="0" max="100">
+                </div>
+
+                <button id="btn-calc-savings" class="btn-primary">만기 수령액 계산하기</button>
+              </div>
+              
+              <div class="results-side glass-card inner-result">
+                <h3>이자 수령 상세</h3>
+                <div class="result-row">
+                  <span>원금 합계:</span>
+                  <span id="saving-res-principal">0 원</span>
+                </div>
+                <div class="result-row">
+                  <span>세전 이자:</span>
+                  <span id="saving-res-pretax">0 원</span>
+                </div>
+                <div class="result-row">
+                  <span>이자소득세 (-):</span>
+                  <span id="saving-res-tax">0 원</span>
+                </div>
+                <div class="result-row accent-row">
+                  <span>세후 만기수령액:</span>
+                  <strong id="saving-res-total">0 원</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+    
+    <footer class="app-footer">
+      <p>&copy; 2026 스마트 일상 계산기. All rights reserved.</p>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
